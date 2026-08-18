@@ -26,7 +26,10 @@ class Settings(BaseSettings):
 
     log_level: str = "INFO"
 
-    crew_timeout_seconds: int = 120
+    # Two sequential local-LLM passes (analyst, then verifier) take longer than
+    # a single-agent crew did — local llama3.2 tool-calling rounds can each take
+    # 30-150s, so this needs real headroom.
+    crew_timeout_seconds: int = 600
 
 
 @lru_cache

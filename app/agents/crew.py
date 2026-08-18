@@ -7,6 +7,7 @@ from crewai import Crew
 from app.agents.financial_analyst import build_agent, build_task
 from app.agents.llm import get_llm
 from app.agents.tools import build_search_tool
+from app.agents.verifier import build_verification_task, build_verifier_agent
 from app.core.config import get_settings
 from app.rag.retrieval import get_retriever
 
@@ -31,9 +32,18 @@ async def run_query(collection_name: str, question: str | None = None) -> QueryR
     settings = get_settings()
     retriever = get_retriever(collection_name)
     tool = build_search_tool(retriever)
+
     agent = build_agent(get_llm(), tool)
     task = build_task(agent, question)
-    crew = Crew(agents=[agent], tasks=[task], verbose=True)
+
+    verifier = build_verifier_agent(get_llm(), tool)
+    verification_task = build_verification_task(verifier, task)
+
+    crew = Crew(
+        agents=[agent, verifier],
+        tasks=[task, verification_task],
+        verbose=True,
+    )
 
     logger.info("Running crew for collection=%s question=%r", collection_name, question)
     crew_output = await asyncio.wait_for(
