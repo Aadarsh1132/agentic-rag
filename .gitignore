@@ -1,0 +1,21 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Runtime data (regenerated, not source)
+company_db/
+data/uploads/
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Sample data (not source; ingest your own PDF to populate company_db/)
+*.pdf

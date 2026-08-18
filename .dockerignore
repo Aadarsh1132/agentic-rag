@@ -1,0 +1,15 @@
+.venv
+.git
+.gitignore
+company_db
+data/uploads
+*.ipynb
+.ipynb_checkpoints
+tests
+.env
+__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+*.pdf
+streamlit_app.py

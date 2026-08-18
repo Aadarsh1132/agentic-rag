@@ -1,0 +1,32 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      RAG_OLLAMA_BASE_URL: http://host.docker.internal:11434
+      RAG_CHROMA_PERSIST_DIR: /app/company_db
+      RAG_UPLOAD_DIR: /app/data/uploads
+    volumes:
+      - ./company_db:/app/company_db
+      - ./data/uploads:/app/data/uploads
+    extra_hosts:
+      # Lets the container reach Ollama running on the host. Works out of the box
+      # on Docker Desktop (Windows/Mac); on Linux this maps to the host gateway.
+      - "host.docker.internal:host-gateway"
+
+  # Optional fully self-contained stack: uncomment to run Ollama in a container
+  # instead of pointing at one on the host, then set RAG_OLLAMA_BASE_URL above to
+  # http://ollama:11434 and run:
+  #   docker compose exec ollama ollama pull llama3.2
+  # (models aren't auto-pulled on `up` since they're multi-GB downloads)
+  #
+  # ollama:
+  #   image: ollama/ollama:latest
+  #   ports:
+  #     - "11434:11434"
+  #   volumes:
+  #     - ollama_data:/root/.ollama
+
+# volumes:
+#   ollama_data:
